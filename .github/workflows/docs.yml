@@ -49,3 +49,15 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v5
         id: deployment
+
+  # リポジトリの無更新が 60 日続くと GitHub が定期実行を止めるため、
+  # 実行のたびにワークフローを有効化し直して防ぐ
+  keepalive:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/docs.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}

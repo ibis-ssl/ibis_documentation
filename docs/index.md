@@ -11,7 +11,7 @@ hide:
 
 # ibis 公開ドキュメント
 
-RoboCup SSL に出場するチーム ibis が、Orion ロボットの仕様と、AI・ファームウェア・ツールの開発で得た知見を公開しています。
+RoboCup SSL に出場するチーム ibis が、ロボット（Orion・Atlas）の仕様と、AI・ファームウェア・ツールの開発で得た知見を公開しています。
 
 [仕様を読む :lucide-arrow-right:](specs/README.md){ .md-button .md-button--primary }
 [チームHP](https://www.ibis-ssl.tokyo/){ .md-button }
@@ -27,7 +27,7 @@ RoboCup SSL に出場するチーム ibis が、Orion ロボットの仕様と�
 
 ## 仕様
 
-Orion ロボットの仕様の正本です。[ibis-ssl/specs](https://github.com/ibis-ssl/specs) から生成しています。
+Orion と Atlas、AI、トラッカーなどにまたがる共通仕様の正本です。[ibis-ssl/specs](https://github.com/ibis-ssl/specs) から生成しています。
 
 <div class="grid cards" markdown>
 
@@ -39,29 +39,43 @@ Orion ロボットの仕様の正本です。[ibis-ssl/specs](https://github.com
 
     [:lucide-arrow-right: システム構成へ](specs/common/system_overview.md)
 
--   :lucide-cpu:{ .lg .middle .ibis-icon } __CM4__
+    [:lucide-arrow-right: 仕様の目次へ](specs/README.md)
+
+-   :lucide-circuit-board:{ .lg .middle .ibis-icon } __Orion__
 
     ---
 
-    CM4 上で動くブリッジ、位置制御、カメラ。
+    Main 基板の対外仕様、CM4 との UART、ブートローダー、CAN。
 
-    [:lucide-arrow-right: CM4 の概要へ](specs/cm4/overview.md)
+    [:lucide-arrow-right: Main 基板へ](specs/stm/orion_board_spec.md)
 
--   :lucide-circuit-board:{ .lg .middle .ibis-icon } __Main 基板（STM32G474）__
+    [:lucide-arrow-right: CM4 との UART へ](specs/stm/orion_uart_cm4.md)
 
-    ---
+    [:lucide-arrow-right: CAN へ](specs/common/orion_can.md)
 
-    ハードウェア仕様、速度制御、ブートローダー、CM4 との UART、診断機能。
-
-    [:lucide-arrow-right: Main 基板の概要へ](specs/stm/overview.md)
-
--   :lucide-monitor:{ .lg .middle .ibis-icon } __ホスト PC__
+-   :lucide-car:{ .lg .middle .ibis-icon } __Atlas__
 
     ---
 
-    ホスト PC 側ツール、フリート管理、crane やシミュレータとの連携。
+    4 輪ステアリング機体の責務と互換設計、SPI 通信、駆動状態、ファームウェア更新。
 
-    [:lucide-arrow-right: ホスト PC 側ツールへ](specs/pc/host_tools.md)
+    [:lucide-arrow-right: 責務・互換設計へ](specs/common/atlas_can.md)
+
+    [:lucide-arrow-right: SPI 通信へ](specs/common/atlas_spi.md)
+
+    [:lucide-arrow-right: 駆動状態へ](specs/common/drive_status.md)
+
+-   :lucide-monitor:{ .lg .middle .ibis-icon } __PC・連携__
+
+    ---
+
+    AI の crane、トラッカーの Duck、シミュレータとの接続。
+
+    [:lucide-arrow-right: crane との連携へ](specs/pc/crane_integration.md)
+
+    [:lucide-arrow-right: Duck との連携へ](specs/pc/duck_integration.md)
+
+    [:lucide-arrow-right: シミュレーションへ](specs/pc/simulation.md)
 
 </div>
 
@@ -71,6 +85,52 @@ ibis-ssl の各リポジトリにある文書です。元のリポジトリか�
 
 <div class="grid cards" markdown>
 
+-   :lucide-bot:{ .lg .middle .ibis-icon } __robots__
+
+    ---
+
+    Orion と Atlas のファームウェア、機体上のソフトウェア、PC ツール。
+
+    [:lucide-arrow-right: 構成とビルド](others/robots/doc/overview.md)
+
+    [:lucide-arrow-right: セットアップ](others/robots/SETUP.md)
+
+    [:lucide-arrow-right: SBC の全体構成](others/robots/doc/sbc_layers.md)
+
+    [:lucide-arrow-right: PC ツール](others/robots/doc/host_tools.md)
+
+-   :lucide-circuit-board:{ .lg .middle .ibis-icon } __Orion の基板__
+
+    ---
+
+    Main・BLDC・Sub・電源基板のファームウェアと、回路図・端子の資料。
+
+    [:lucide-arrow-right: 基板資料](others/robots/orion/hardware/README.md)
+
+    [:lucide-arrow-right: Main](others/robots/orion/main/doc/overview.md)
+
+    [:lucide-arrow-right: BLDC](others/robots/orion/bldc/doc/overview.md)
+
+    [:lucide-arrow-right: Sub](others/robots/orion/sub/doc/overview.md)
+
+    [:lucide-arrow-right: 電源・キッカー](others/robots/orion/power/doc/overview.md)
+
+-   :lucide-car:{ .lg .middle .ibis-icon } __Atlas の基板__
+
+    ---
+
+    Main・ステア・Sub・電源基板のファームウェアと、回路図・端子の資料。
+
+    [:lucide-arrow-right: 基板資料](others/robots/atlas/hardware/README.md)
+
+    [:lucide-arrow-right: Main](others/robots/atlas/main/doc/overview.md)
+
+    [:lucide-arrow-right: ステア](others/robots/atlas/steer/doc/overview.md)
+
+    [:lucide-arrow-right: Sub](others/robots/atlas/sub/README.md)
+
+    [:lucide-arrow-right: 電源・キッカー](others/robots/atlas/power/doc/overview.md)
+
 -   :lucide-compass:{ .lg .middle .ibis-icon } __crane__
 
     ---
@@ -79,43 +139,15 @@ ibis-ssl の各リポジトリにある文書です。元のリポジトリか�
 
     [:lucide-arrow-right: crane](others/crane/index.md)
 
--   :lucide-circuit-board:{ .lg .middle .ibis-icon } __G474_Orion_main__
+-   :lucide-radar:{ .lg .middle .ibis-icon } __Duck__
 
     ---
 
-    Orion の Main 基板（STM32G474）ファームウェア。
+    SSL-Vision の検出結果からボールとロボットを追跡するトラッカー。
 
-    [:lucide-arrow-right: G474_Orion_main](others/G474_Orion_main/overview.md)
+    [:lucide-arrow-right: Duck](others/Duck/README.md)
 
--   :lucide-cpu:{ .lg .middle .ibis-icon } __Orion_CM4__
-
-    ---
-
-    Orion の CM4 上のソフトウェアとホスト PC 側ツール。
-
-    [:lucide-arrow-right: Orion_CM4](others/Orion_CM4/overview.md)
-
--   :lucide-zap:{ .lg .middle .ibis-icon } __Orion の各基板__
-
-    ---
-
-    BLDC 基板、Sub 基板、昇圧・キッカー基板（STM32F303）のファームウェア。
-
-    [:lucide-arrow-right: Orion_F303_BLDC](others/Orion_F303_BLDC/overview.md)
-
-    [:lucide-arrow-right: Orion_F303_sub](others/Orion_F303_sub/overview.md)
-
-    [:lucide-arrow-right: F303_boost](others/F303_boost/overview.md)
-
--   :lucide-car:{ .lg .middle .ibis-icon } __4 輪ステアリング機体__
-
-    ---
-
-    メイン制御ボードとステアリング制御基板のファームウェア。
-
-    [:lucide-arrow-right: 4WS_MainFW](others/4WS_MainFW/overview.md)
-
-    [:lucide-arrow-right: SwerveControllerF303](others/SwerveControllerF303/system.md)
+    [:lucide-arrow-right: トラッカーの設計](others/Duck/Tracker/Design/Core/README.md)
 
 -   :lucide-chart-scatter:{ .lg .middle .ibis-icon } __foxglove_crane_visualizer__
 
@@ -124,6 +156,16 @@ ibis-ssl の各リポジトリにある文書です。元のリポジトリか�
     Crane 用の Foxglove Studio 可視化拡張。
 
     [:lucide-arrow-right: foxglove_crane_visualizer](others/foxglove_crane_visualizer/README.md)
+
+-   :lucide-box:{ .lg .middle .ibis-icon } __ハードウェア__
+
+    ---
+
+    基板の KiCad プロジェクトと機構の STEP。GitHub で公開しています。
+
+    [:lucide-arrow-right: OrionHardware](https://github.com/ibis-ssl/OrionHardware)
+
+    [:lucide-arrow-right: AtlasHardware](https://github.com/ibis-ssl/AtlasHardware)
 
 </div>
 
