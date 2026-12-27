@@ -1,7 +1,7 @@
 [project]
 site_url = "https://ibis-ssl.github.io/ibis_documentation/"
 site_name = "ibis Documentation"
-site_description = "RoboCup Soccer Small Size League チーム ibis の公開ドキュメント（Orion ロボットの仕様と開発資料）"
+site_description = "RoboCup Soccer Small Size League チーム ibis の公開ドキュメント（ロボット Orion・Atlas の仕様と開発資料）"
 copyright = "Copyright &copy; 2024-2026 ibis-ssl"
 
 repo_url = "https://github.com/ibis-ssl/ibis_documentation"
