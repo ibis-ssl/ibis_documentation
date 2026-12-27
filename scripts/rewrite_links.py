@@ -27,7 +27,8 @@ LINK = re.compile(
     r"|(?P<pre2>\]\(\s*)(?P<inline>(?:[^\s()<>]|\([^\s()]*\))+)"
     r"|(?P<pre3>^\s{0,3}\[[^\]^][^\]]*\]:\s*<?)(?P<ref>[^\s>]+)"
     r"|(?P<pre4>\b(?:src|href)=\")(?P<attr>[^\"]+)"
-    r"|(?P<issue>(?<![\w/&#\\\"'=-])#(?=\d+\b))"
+    r"|(?P<url>https?://[^\s<>()]+)"
+    r"|(?P<issue>(?<![A-Za-z0-9_&#\\])(?<!=[\"'])#(?=\d))"
 )
 FALSE_HEADING = re.compile(r"^(\s*(?:(?:[-*+]|\d+\.|>)\s+)*)#(?=\d)")
 IMAGES = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg")
@@ -99,9 +100,20 @@ def rewrite(target, repo, file_path, page, specs_root, warnings):
     return new + sep + suffix
 
 
+def page_url(target):
+    """.md への相対リンクを、ビルド後のページの URL（末尾が / の形）に直す"""
+    if EXTERNAL.match(target):
+        return target
+    return re.sub(
+        r"^([^#?]*?)(?:(?<![^/])(?:README|index)|(?<=[^/]))\.md(?=[#?]|$)",
+        lambda m: (m[1].rstrip("/") or ".") + "/",
+        target,
+    )
+
+
 def convert(text, replace, issue_links):
     def substitute(match):
-        if match.group("code"):
+        if match.group("code") or match.group("url"):
             return match.group(0)
         if match.group("issue"):
             return "#" if issue_links else r"\#"
@@ -141,6 +153,19 @@ def main():
             )
             if new != text:
                 file.write_bytes(new.encode())
+        # HTML はそのまま公開されるため、リンク先だけをビルド後の URL に合わせる
+        for file in sorted(repo.out.rglob("*.html")):
+            rel = file.relative_to(repo.out).as_posix()
+            file_path = posixpath.join(repo.src, rel)
+            page = posixpath.join(repo.dest, rel)
+            text = file.read_bytes().decode()
+            new = re.sub(
+                r"(\b(?:src|href)=\")([^\"]+)",
+                lambda m: m[1]
+                + page_url(rewrite(m[2], repo, file_path, page, specs_root, warnings)),
+                text,
+            )
+            file.write_bytes(new.encode())
     prefix = "::warning::" if os.environ.get("GITHUB_ACTIONS") else "warning: "
     if warnings:
         print(f"{prefix}元のリポジトリにも存在しないリンク先: {len(warnings)} 件")
